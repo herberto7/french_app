@@ -7,13 +7,13 @@ https://herberto7.github.io/french_app/
 In repository Settings → Pages, deploy from the main branch, root folder. On iPhone, open the deployed URL in Safari and use Share → Add to Home Screen. The app works locally without cloud credentials; offline caching is available after its first successful online load.
 
 ## Private cross-device progress
-1. Create or select a Supabase project. In its SQL Editor, run the contents of [cloud-schema.sql](cloud-schema.sql) once. This creates a per-user progress table, row-level security and an authenticated merge function.
-2. In Authentication → Users, create your own email/password account. Keep the password private. For a personal app, disable public signup if desired.
-3. Obtain the project URL and **publishable key** (or legacy anon key) from your project settings. Never use the service-role or secret key.
-4. Open French Recall → Cloud sync. Enter the project URL, public key, email and password, then choose Sign in & sync. Repeat on your other device with the same account.
-5. Export the old HTML application's progress as JSON and import it into French Recall once. The migration combines old language-direction cards into recognition and production skills without changing word IDs. Sync again and verify that the studied-word count appears on the second device.
+The hosted app is preconfigured to the French Recall Supabase project. No API keys or manual database setup are needed.
+1. On the laptop, open Cloud sync and create an email/password account. Confirm the email if prompted, then sign in. If registration fails, create your user in Supabase Authentication → Users.
+2. If your history is in an older downloaded HTML file rather than the hosted app, export its JSON and import it on the hosted app once.
+3. Press Sync now and check the Synced status.
+4. Open the hosted app on the phone and sign in with the same account. Progress merges automatically on sign-in, after answers, when returning to the app and every 30 seconds while visible.
 
-The database stores review history under the authenticated user's ID. Local review history remains on the device after sign-out; do not use a shared device for another user's account without clearing local history first. Concurrent changes to different cards merge; simultaneous changes to the same card resolve to the latest recorded timestamp. Keep backups of important progress.
+The database enforces per-user access. Concurrent edits to different cards merge; simultaneous edits to the same card resolve by latest recorded timestamp. Local history stays on the device after sign-out. Keep backups of important progress.
 
 ## Updating vocabulary
 Edit [vocabulary.js](vocabulary.js). Existing numerical IDs are permanent; append unused IDs for genuinely new entries. Retain existing tags when adding sources. The public repository contains vocabulary and app code, not study progress. GitHub Pages deploys updates from main automatically.
@@ -29,4 +29,4 @@ The default target is 65% new vocabulary, with up to 60 vocabulary reviews per d
 - cloud-schema.sql: database setup
 - manifest.webmanifest and sw.js: installable/offline web app
 
-Cloud setup and cross-device behavior must be verified against the configured project.
+Database merge and account-isolation tests passed. Real-device sign-in and cross-device sync still need verification.
