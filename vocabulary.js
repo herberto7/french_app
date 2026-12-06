@@ -6912,5 +6912,103 @@ const WORDS = [
       "note": "Plural: les flèches.",
       "expression": false
     }
+  ],
+  [
+    "une citrouille",
+    "pumpkin",
+    "dovleac",
+    1085,
+    "core"
+  ],
+  [
+    "embaucher",
+    "to hire",
+    "a angaja",
+    1086,
+    "core"
+  ],
+  [
+    "une formation",
+    "training; training course",
+    "formare profesională; curs de pregătire",
+    1087,
+    "core"
+  ],
+  [
+    "éternuer",
+    "to sneeze",
+    "a strănuta",
+    1088,
+    "core"
+  ],
+  [
+    "gérer",
+    "to manage; to handle",
+    "a gestiona; a administra",
+    1089,
+    "core"
+  ],
+  [
+    "avertir",
+    "to warn; to notify",
+    "a avertiza; a înștiința",
+    1090,
+    "core"
+  ],
+  [
+    "un enjeu",
+    "stake; what is at stake",
+    "miză; ceea ce este în joc",
+    1091,
+    "core"
+  ],
+  [
+    "un scrutin",
+    "ballot; vote",
+    "scrutin; vot",
+    1092,
+    "core"
+  ],
+  [
+    "le scrutin présidentiel",
+    "presidential election; presidential vote",
+    "scrutin prezidențial; alegeri prezidențiale",
+    1093,
+    "core",
+    {
+      "expression": true
+    }
+  ],
+  [
+    "bénéfique",
+    "beneficial",
+    "benefic; favorabil",
+    1094,
+    "core"
+  ],
+  [
+    "une hausse",
+    "increase; rise",
+    "creștere; majorare",
+    1095,
+    "core"
+  ],
+  [
+    "la volaille",
+    "poultry",
+    "păsări de curte; carne de pasăre",
+    1096,
+    "core"
+  ],
+  [
+    "moulu",
+    "ground; milled",
+    "măcinat",
+    1097,
+    "core",
+    {
+      "form": "moulu / moulue",
+      "note": "Du café moulu = ground coffee = cafea măcinată. Feminine singular: moulue."
+    }
   ]
 ];
